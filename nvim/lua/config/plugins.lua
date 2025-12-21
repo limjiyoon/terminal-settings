@@ -36,7 +36,37 @@ require("lazy").setup({
       lazy = false,
       ---@type snacks.Config
       opts = {
-        picker = { enabled = true },
+          picker = {
+              enabled = true,
+              win = {
+                  input = {
+                      keys = {
+                          ["<a-s>"] = { "flash", mode = { "n", "i" } },
+                          ["s"] = { "flash" },
+                      },
+                  },
+              },
+              actions = {
+                  flash = function(picker)
+                      require("flash").jump({
+                          pattern = "^",
+                          label = { after = { 0, 0 } },
+                          search = {
+                              mode = "search",
+                              exclude = {
+                                  function(win)
+                                      return vim.bo[vim.api.nvim_win_get_buf(win)].filetype ~= "snacks_picker_list"
+                                  end,
+                              },
+                          },
+                          action = function(match)
+                              local idx = picker.list:row2idx(match.pos[1])
+                              picker.list:_move(idx, true, true)
+                          end,
+                      })
+                  end,
+              },
+          },
         lazygit = { enabled = true },
         image = { enabled = true },
       },
@@ -96,14 +126,14 @@ require("lazy").setup({
 
     -- Navigation
     { "nvim-tree/nvim-tree.lua", opts = {} },
-    { "majutsushi/tagbar" },
+    -- { "majutsushi/tagbar" },
     { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" },
     {
       "hedyhli/outline.nvim",
       lazy = true,
       cmd = { "Outline", "OutlineOpen" },
       keys = { -- Example mapping to toggle outline
-        { "<leader>o", "<cmd>Outline<CR>", desc = "Toggle outline" },
+        { "<leader>tb", "<cmd>Outline<CR>", desc = "Toggle outline" },
       },
       opts = {},
     },
@@ -111,7 +141,14 @@ require("lazy").setup({
       "folke/flash.nvim",
       event = "VeryLazy",
       ---@type Flash.Config
-      opts = {},
+      opts = {
+          modes = {
+            char = {
+              enabled = false,
+              -- jump_labels = true,
+          },
+        },
+      },
       keys = {
         { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
         { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
@@ -254,7 +291,7 @@ require('nvim-tree').setup({
 keymap("n", "<Leader>nt", ":NvimTreeToggle<CR>", { desc = "Toggle Nvim-Tree" })
 
 -- 5. Tagbar (기존 매핑 유지)
-keymap("n", "<Leader>tb", ":TagbarToggle<CR>", { desc = "Toggle Tagbar" })
+-- keymap("n", "<Leader>tb", ":TagbarToggle<CR>", { desc = "Toggle Tagbar" })
 
 -- -- 6. Telescope (MRU 및 RipGrep 대체: 훨씬 빠르고 강력한 검색)
 -- local builtin = require('telescope.builtin')
