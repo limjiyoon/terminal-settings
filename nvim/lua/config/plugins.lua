@@ -303,6 +303,8 @@ keymap("n", "<Leader>nt", ":NvimTreeToggle<CR>", { desc = "Toggle Nvim-Tree" })
 require('Comment').setup()
 keymap("n", "<C-/>", "gcc", { remap = true })
 keymap("v", "<C-/>", "gc", { remap = true })
+keymap("n", "<C-_>", "gcc", { remap = true })
+keymap("v", "<C-_>", "gc", { remap = true })
 
 -- 8. LengthMatters (기존 설정 유지)
 vim.g.lengthmatters_on_by_default = 0
