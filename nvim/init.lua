@@ -1,8 +1,16 @@
 -- bootstrap lazy.nvim, LazyVim and your plugins
-require("config.options")
-require("config.lsp")
-require("config.plugins")
-require("config.keymaps")
-require("config.autocmds")
-require("config.lsp")
+-- VSCode detection
+local is_vscode = vim.g.vscode ~= nil
 
+require("config.options")
+require("config.keymaps")
+
+-- Skip heavy plugins and LSP when running in VSCode
+if not is_vscode then
+  require("config.lsp")
+  require("config.plugins")
+  require("config.autocmds")
+else
+  -- Minimal plugins for VSCode
+  require("config.vscode")
+end
