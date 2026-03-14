@@ -19,3 +19,25 @@ keymap("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 keymap("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 keymap("n", "gj", "j")
 keymap("n", "gk", "k")
+
+-- LSP
+-- vim.api.nvim_create_autocmd('LspAttach', {
+--     callback = function(ev)
+--         local opts = { buffer = ev.buf }
+--         keymap('n', 'gd', vim.lsp.buf.definition, opts)
+--         keymap('n', 'gD', vim.lsp.buf.declaration, opts)
+--         keymap('n', 'gi', vim.lsp.buf.implementation, opts)
+--         keymap('n', 'gr', vim.lsp.buf.references, opts)
+--         keymap('n', 'K', vim.lsp.buf.hover, opts)
+--     end,
+-- })
+
+-- -- Open Config file
+-- keymap("n", "<Leader>ev", ":e $MYVIMRC<CR>", { silent = true })
+-- keymap("n", "<Leader>ez", ":e ~/.zshrc<CR>", { silent = true })
+-- keymap("n", "<Leader>sv", ":source $MYVIMRC<CR>", { silent = true })
+--
+-- -- Run Python
+-- keymap("n", "<Leader>pr", ":!python %<CR>")
+-- keymap("n", "<Leader>pi", ":!python % < input<CR>")
+

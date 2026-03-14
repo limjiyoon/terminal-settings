@@ -6,8 +6,3 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
--- 저장 시 끝 공백 제거
--- vim.api.nvim_create_autocmd("BufWritePre", {
---   pattern = "*",
---   command = [[%s/\s\+$//e]],
--- })

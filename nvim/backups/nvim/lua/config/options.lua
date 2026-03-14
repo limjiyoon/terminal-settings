@@ -1,3 +1,6 @@
+-- Options are automatically loaded before lazy.nvim startup
+-- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+-- Add any additional options here
 -- ==========================================================================
 -- 1. 전역 변수 및 Leader 설정
 -- ==========================================================================
@@ -60,5 +63,3 @@ opt.foldenable = false
 opt.foldmethod = "marker"
 opt.foldlevel = 0
 opt.foldnestmax = 10
-
-vim.g.lazyvim_colorscheme = "onedark"
