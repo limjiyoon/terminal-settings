@@ -1,5 +1,6 @@
 -- Disable LazyVim plugins you don't want
 return {
+  { "folke/which-key.nvim", enabled = false },
   -- Disable smooth scrolling (snacks.nvim scroll)
   {
     "folke/snacks.nvim",
