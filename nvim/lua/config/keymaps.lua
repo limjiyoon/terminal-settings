@@ -19,3 +19,10 @@ keymap("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 keymap("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 keymap("n", "gj", "j")
 keymap("n", "gk", "k")
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  callback = function()
+    vim.keymap.del("v", ">")
+    vim.keymap.del("v", "<")
+  end,
+})

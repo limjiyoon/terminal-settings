@@ -3,7 +3,7 @@ sudo apt install zsh -y
 # Plugins
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting # Syntax highlight
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions # auto-suggestion
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions             # auto-suggestion
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 
 # fasd alias
@@ -11,9 +11,9 @@ sudo apt install fasd -y
 
 cp terminal-settings/.zshrc .
 cp terminal-settings/.vimrc .
-cp terminal-settings/.tmux.conf.local .tmux.conf
+cp terminal-settings/.tmux.conf .tmux.conf
 
-echo "eval '$(fasd --init auto)'" >> .zshrc
+echo "eval '$(fasd --init auto)'" >>.zshrc
 
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:neovim-ppa/stable
@@ -30,8 +30,8 @@ cp -r terminal-settings/nvim ~/.config/nvim
 
 # 기본적인 우분투 common build 패키지
 sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev \
-libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev \
-xz-utils tk-dev
+    libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev \
+    xz-utils tk-dev
 
 # fzf
 git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
@@ -47,6 +47,6 @@ sudo dpkg -i ripgrep_11.0.1_amd64.deb
 
 #procs
 #exa
-cat terminal-settings/.vimrc > init.vim
+cat terminal-settings/.vimrc >init.vim
 mkdir -p ~/.config/nvim
 cp coc-settings.json ~/.config/nvim/coc-settings.json
